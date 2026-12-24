@@ -1,7 +1,7 @@
 # GenAI & Agentic AI
 
-Projects and course work on retrieval-augmented generation (RAG), LLM agents
-and multi-agent systems, in Python.
+Projects on retrieval-augmented generation (RAG), LLM agents and multi-agent
+systems, in Python.
 
 | Project | What it does | Built with |
 |---|---|---|
@@ -20,10 +20,4 @@ Each project has its own README and dependencies, so use a separate virtual
 environment for each one. All of them need an OpenAI API key. Keep keys in a
 `.env` file or in Colab Secrets, and never commit them.
 
-## Credits
-
-These projects started from course and workshop material. AxiomCart is based on
-[nsr-19/axiomcart-ai-assistant](https://github.com/nsr-19/axiomcart-ai-assistant),
-and its README lists what was changed. Hello Agent was completed from a course
-starter notebook. The SupportDesk workshop and the agentic AI notebooks are
-included as provided, apart from setup steps and file names.
+Source credits are in each project's README.
