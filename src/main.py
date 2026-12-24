@@ -18,7 +18,6 @@ from langchain.messages import HumanMessage
 
 from src.config import get_logger
 from src.graph import axiomcart_graph
-from src.voice import VoiceRecorder, VoiceSpeaker
 
 logger = get_logger("main")
 
@@ -35,6 +34,9 @@ class AxiomCartAssistant:
         self.thread_id = uuid.uuid4().hex  # single thread per session
 
         if enable_voice:
+            # Imported here so text mode works without audio libraries
+            from src.voice import VoiceRecorder, VoiceSpeaker
+
             self.recorder = VoiceRecorder()
             self.speaker  = VoiceSpeaker(voice=voice, speed=1.1)
         else:

@@ -2,6 +2,11 @@
 
 AxiomCart is a **multi-agent AI system** built with [LangGraph](https://langchain-ai.github.io/langgraph/) that powers an e-commerce customer assistant. It combines product discovery (via RAG semantic search), sales support (order tracking, escalation), and voice I/O — all orchestrated through a graph of specialised agents that can run in parallel, ask follow-up questions mid-conversation, and synthesize multi-source answers into a single coherent reply.
 
+> **Credit:** based on the [AxiomCart AI assistant](https://github.com/nsr-19/axiomcart-ai-assistant) course project.
+> Changes in this repo: the model is set from `.env`, the assistant's replies are kept in the conversation history, and text mode runs without audio libraries.
+>
+> **Also in this repo:** [Hello Agent](week-0-csv-faq-agent/), a Streamlit app that answers questions from CSV files.
+
 ---
 
 ## What We're Building
@@ -110,9 +115,9 @@ Here's what happens when a user sends _"My order is delayed and I want to see so
 
 ## Prerequisites
 
-- **Python 3.10+**
+- **Python 3.11+**
 - **[uv](https://docs.astral.sh/uv/)** (recommended) or pip
-- **OpenAI API key** with access to `gpt-4o` and `text-embedding-3-small`
+- **OpenAI API key** with access to `gpt-4o-mini` and `text-embedding-3-small`
 - A microphone + speakers for voice mode
 
 ---
@@ -122,8 +127,8 @@ Here's what happens when a user sends _"My order is delayed and I want to see so
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/nsr-19/axiomcart-ai-assistant.git
-cd axiomcart-ai-assistant
+git clone https://github.com/gauravic08-cyber/RAG.git
+cd RAG
 ```
 
 ## Setup
@@ -140,7 +145,6 @@ Use `pip install` everywhere below if you prefer the standard tooling — the co
 ### 2 — Create a virtual environment
 
 ```bash
-cd snack_stack
 uv venv                        # creates .venv/ in the project folder
 source .venv/bin/activate      # macOS / Linux
 # .venv\Scripts\activate       # Windows
@@ -351,13 +355,15 @@ When the support agent's LLM responds without making any tool calls and no tools
 
 | Variable | Required | Description |
 |---|---|---|
-| `OPENAI_API_KEY` | Yes | OpenAI API key for GPT-4o, embeddings, TTS, and Whisper |
+| `OPENAI_API_KEY` | Yes | OpenAI API key for the chat model, embeddings, TTS, and Whisper |
+| `LLM_MODEL` | No | Chat model for all agents (default: `gpt-4o-mini`) |
+| `EMBEDDINGS_MODEL` | No | Embedding model for RAG (default: `text-embedding-3-small`) |
 
 ### Models Used
 
 | Model | Usage |
 |---|---|
-| `gpt-4o` | Orchestrator classification, agent reasoning, response synthesis |
+| `gpt-4o-mini` (set by `LLM_MODEL`) | Orchestrator classification, agent reasoning, response synthesis |
 | `text-embedding-3-small` | Product catalog vector embeddings for RAG |
 | `whisper-1` | Voice transcription (voice mode only) |
 | `tts-1` | Text-to-speech output (voice mode only) |
@@ -371,8 +377,8 @@ When the support agent's LLM responds without making any tool calls and no tools
 | Issue | Fix |
 |---|---|
 | `OPENAI_API_KEY is missing` | Copy `.env.example` to `.env` and add your key |
-| `ModuleNotFoundError: src.rag` | Create `src/rag.py` — see the Installation section above |
-| `ModuleNotFoundError: src.voice` | Create `src/voice.py` or run without `--voice` |
+| `ModuleNotFoundError: src` | Run the command from the repo's top folder |
+| Voice mode: `PortAudio library not found` | Install PortAudio (Ubuntu: `sudo apt install libportaudio2`), or run without `--voice` |
 | HITL not triggering | Make sure `MemorySaver` is active (it's the default in `graph.py`) |
 | Stale agent results across turns | The `agent_results_reducer` resets on empty list — this is handled automatically by the orchestrator |
 | Voice mode: no audio | Check microphone permissions and that `openai` package is installed |

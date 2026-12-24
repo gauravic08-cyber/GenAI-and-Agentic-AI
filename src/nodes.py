@@ -342,6 +342,12 @@ def support_agent(state: WorkerInput) -> Command[Literal["synthesizer"]]:
 #  NODE 4 — Synthesizer
 # ═══════════════════════════════════════════════════════════
 
+def final_reply(text: str) -> dict:
+    """Return the answer and save it to the history, so follow-up
+    questions can refer back to what the assistant said."""
+    return {"final_answer": text, "messages": [AIMessage(content=text)]}
+
+
 def synthesizer_node(state: AxiomCartState) -> dict:
     """Merge results from one or more agents into a single user-facing reply."""
     results = state.get("agent_results", [])
@@ -349,11 +355,11 @@ def synthesizer_node(state: AxiomCartState) -> dict:
 
     if not results:
         logger.warning("Synthesizer received no agent results")
-        return {"final_answer": "Sorry, I couldn't process that request. Please try again."}
+        return final_reply("Sorry, I couldn't process that request. Please try again.")
 
     if len(results) == 1:
         logger.info("Synthesizer  single-agent pass-through")
-        return {"final_answer": results[0]["response"]}
+        return final_reply(results[0]["response"])
 
     logger.info("Synthesizer  merging %d agent responses", len(results))
 
@@ -369,4 +375,4 @@ def synthesizer_node(state: AxiomCartState) -> dict:
     )
 
     merged = llm.invoke(prompt)
-    return {"final_answer": merged.content}
+    return final_reply(merged.content)

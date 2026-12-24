@@ -474,13 +474,13 @@ The synthesizer skips an extra LLM call for a one-worker request:
 ```python
 # src/nodes.py
 if len(results) == 1:
-    return {"final_answer": results[0]["response"]}
+    return final_reply(results[0]["response"])
 
 parts = "\n\n".join(
     f"[{r['source'].upper()}]:\n{r['response']}" for r in results
 )
 merged = llm.invoke(prompt)
-return {"final_answer": merged.content}
+return final_reply(merged.content)
 ```
 
 **Used in practice:** synthesis is useful for compound customer questions, research workflows, and operations assistants that combine several independent findings. It should compose language, not authorize actions or create factual records.
@@ -552,7 +552,7 @@ flowchart LR
 
 Two repository details matter before cost-controlled use:
 
-1. [.env.example](.env.example) documents `LLM_MODEL`, but [src/config.py](src/config.py) currently hard-codes `gpt-4o`; changing the environment variable alone does not change the chat model.
+1. [src/config.py](src/config.py) reads `LLM_MODEL` from `.env` and uses `gpt-4o-mini` if it is not set. Larger models cost more per request.
 2. `escalate_to_human()` creates an in-memory ticket; email notification is not active in [src/tools.py](src/tools.py).
 
 ---
