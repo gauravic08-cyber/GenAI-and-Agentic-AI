@@ -10,6 +10,16 @@ systems, in Python.
 | [SupportDesk RAG workshop](supportdesk-rag-workshop/) | Six modules on support tickets: embeddings, chunking, indexing, RAG pipeline, evaluation and agentic RAG | LangChain, LlamaIndex, FAISS, ChromaDB, OpenAI |
 | [Agentic AI foundations](agentic-ai/foundations-and-reflex-agents/) | Notebooks on calling LLMs, a CSV agent and a CRM lead qualifier agent | OpenAI function calling, LangChain, OpenRouter |
 
+## About me
+
+I'm Gaurav Karolia, a senior data engineer and technical lead with 15+ years of
+experience in banking, payments and anti-money laundering (AML) data. I'm now
+building on that with generative AI and agentic AI.
+
+- **Data engineering:** Snowflake, SQL/T-SQL, dbt, Airflow, SSIS
+- **GenAI projects here:** LangGraph, LangChain, RAG, OpenAI, Streamlit
+- **Connect:** [LinkedIn](https://www.linkedin.com/in/gaurav-karolia-6a092255/)
+
 ## Getting started
 
 ```bash
