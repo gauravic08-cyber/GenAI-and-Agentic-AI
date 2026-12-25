@@ -1,0 +1,15 @@
+{
+  // Run notebooks from the repo root so .env is found
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "python.envFile": "${workspaceFolder}/.env",
+  "python.terminal.activateEnvironment": true,
+
+  // Agent outputs are long - don't truncate them at 30 lines
+  "notebook.output.textLineLimit": 500,
+  "notebook.output.scrolling": true,
+
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.ipynb_checkpoints": true
+  }
+}
